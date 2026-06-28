@@ -1,0 +1,8 @@
+<NotepadPlus>
+    <Project name="GameJobs">
+        <File name="admin.php" />
+        <File name="index.php" />
+        <File name="Notes.txt" />
+        <File name="data.json" />
+    </Project>
+</NotepadPlus>
