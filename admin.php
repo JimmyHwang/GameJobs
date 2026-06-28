@@ -1,4 +1,31 @@
 <?php
+$timezones = [
+  'UTC' => 'UTC (Universal Time)',
+  'Asia/Taipei' => '台北 (UTC+8)',
+  'Asia/Tokyo' => '東京 (UTC+9)',
+  'Asia/Seoul' => '首爾 (UTC+9)',
+  'Asia/Shanghai' => '上海 (UTC+8)',
+  'Asia/Singapore' => '新加坡 (UTC+8)',
+  'Asia/Kolkata' => '印度 (UTC+5:30)',
+  'Asia/Dubai' => '杜拜 (UTC+4)',
+  'Europe/Moscow' => '莫斯科 (UTC+3)',
+  'Europe/Istanbul' => '伊斯坦堡 (UTC+3)',
+  'Europe/Berlin' => '柏林 (UTC+2)',
+  'Europe/Paris' => '巴黎 (UTC+2)',
+  'Europe/London' => '倫敦 (UTC+1)',
+  'Africa/Cairo' => '開羅 (UTC+2)',
+  'America/New_York' => '紐約 (UTC-4)',
+  'America/Chicago' => '芝加哥 (UTC-5)',
+  'America/Denver' => '丹佛 (UTC-6)',
+  'America/Los_Angeles' => '洛杉磯 (UTC-7)',
+  'America/Vancouver' => '溫哥華 (UTC-7)',
+  'America/Sao_Paulo' => '聖保羅 (UTC-3)',
+  'Australia/Sydney' => '雪梨 (UTC+10)',
+  'Pacific/Auckland' => '奧克蘭 (UTC+12)',
+  'Pacific/Honolulu' => '檀香山 (UTC-10)',
+  'America/Anchorage' => '安克拉治 (UTC-8)'
+];
+
 $file = 'data.json';
 $data = file_exists($file) ? json_decode(file_get_contents($file), true) : [];
 
@@ -48,7 +75,11 @@ if (isset($_GET['delete'])) {
     <form method="POST">
       <input type="date" name="date" required>
       <input type="time" name="time" required>
-      <select name="timezone"><option value="Asia/Taipei">台北</option><option value="UTC">UTC</option></select>
+      <select name="timezone" style="padding: 8px;">
+        <?php foreach ($timezones as $value => $label): ?>
+          <option value="<?= $value ?>"><?= $label ?></option>
+        <?php endforeach; ?>
+      </select>
       <input type="text" name="description" placeholder="描述" required>
       <button type="submit" name="add" class="btn">新增</button>
     </form>
