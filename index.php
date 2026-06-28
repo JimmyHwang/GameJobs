@@ -8,6 +8,28 @@ usort($data, fn($a, $b) => strtotime($a['time']) - strtotime($b['time']));
 <head>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+/* 手機版優化 */
+  @media screen and (max-width: 600px) {
+    /* 將表頭隱藏，改用卡片顯示 */
+    thead { display: none; }
+    
+    tr { display: block; margin-bottom: 10px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    
+    td { display: block; text-align: left; padding: 5px 0; border: none; font-size: 14px; }
+    
+    /* 讓重點資訊放大或加粗 */
+    td:nth-child(4) { font-weight: bold; font-size: 16px; border-bottom: 1px solid #eee; margin-bottom: 5px; }
+    
+    /* 隱藏較不重要的欄位，或者縮小顯示 */
+    td:nth-child(2), td:nth-child(3) { color: #888; font-size: 12px; }
+  }
+
+  /* 桌機版維持原樣 */
+  @media screen and (min-width: 601px) {
+    table { table-layout: fixed; }
+    th, td { padding: 12px; }
+  }
+  
   body { font-family: 'Roboto', sans-serif; padding: 20px; background: #fafafa; }
   .mat-card { background: white; padding: 16px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
   table { width: 100%; border-collapse: collapse; margin-top: 10px; }
@@ -42,9 +64,9 @@ usort($data, fn($a, $b) => strtotime($a['time']) - strtotime($b['time']));
     <table id="event-table">
       <thead>
         <tr>
-          <th>時間 (當地)</th>
-          <th>原始輸入 (時區/時間)</th>
-          <th>UTC 時間</th>
+          <th>當地時間</th>
+          <th>原始時間</th>
+          <th>UTC時間</th>
           <th>描述</th>
           <th>狀態</th>
         </tr>
